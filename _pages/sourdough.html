@@ -283,6 +283,59 @@ sitemap: false
   .recipe li { margin: 3px 0; }
   .recipe li::marker { color: var(--orange); }
 
+  /* Experiments & mix-ins */
+  .section-title { color: var(--rust); font-size: 1.45rem; margin: 36px 0 4px; }
+  .section-lead { color: var(--muted); font-style: italic; margin: 0 0 14px; }
+  .todo {
+    flex-shrink: 0;
+    background: #fff;
+    border: 1.5px dashed var(--orange);
+    color: var(--orange);
+    border-radius: 999px;
+    padding: 0 10px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .experiment {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    background: var(--cream);
+    border: 1px dashed var(--cream-line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .experiment p { margin: 0; }
+
+  .mixins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .mixin {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mixin.planned { border-style: dashed; }
+  .mixin .crumb { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--cream-line); }
+  .mixin .crumb-empty {
+    height: 72px;
+    display: grid;
+    place-items: center;
+    background: var(--note-bg);
+    border-bottom: 1px dashed var(--cream-line);
+    color: #c9a77c;
+    font-family: "Kalam", cursive;
+  }
+  .mixin-body { padding: 12px 16px 16px; }
+  .mixin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .mixin h4 { color: var(--rust); font-size: 1.2rem; margin: 0; }
+  .stars { flex-shrink: 0; color: var(--orange); letter-spacing: 2px; font-size: 1.05rem; }
+  .stars .off { color: #e3c6a3; }
+  .mixin-body p { margin: 6px 0 0; }
+  .mixin-body .note { margin-top: 10px; }
+
   footer {
     text-align: center;
     color: #d09a5c;
@@ -299,7 +352,7 @@ sitemap: false
     .row > .notes:empty { display: none; }
     .notes-head { display: none; }
     .option { margin-left: 0; }
-    .discard-grid, .recipes { grid-template-columns: 1fr; }
+    .discard-grid, .recipes, .mixins { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -548,12 +601,56 @@ sitemap: false
     </div>
   </div>
 
+  <!-- Remember to bump the "last updated" date near the top when you change things. -->
+
+  <h3 class="section-title">Experiments</h3>
+  <div class="experiment">
+    <span class="todo">TODO</span>
+    <p><b>Stretch &amp; folds:</b> test out how S&amp;Fs affect the baked bread.</p>
+  </div>
+
+  <h3 class="section-title">Mix-ins</h3>
   <!--
-    Room to grow: add new sections here as the recipe evolves, e.g.
-    <div class="day"><h2>Experiments</h2><span class="pill">in progress</span></div>
-    <div class="day"><h2>Flavor Ideas</h2><span class="pill">to try</span></div>
-    Remember to bump the "last updated" date near the top.
+    To add a mix-in, copy one <article class="mixin"> card.
+    Stars: ★ for each point, then <span class="off">★</span> for the rest, out of 5.
+    Not tried yet? use class="mixin planned", the TODO badge and the crumb-empty placeholder.
   -->
+  <div class="mixins">
+    <article class="mixin">
+      <img class="crumb" src="/images/bread/olive_parm_rosemary.jpg" alt="Crumb of the olive, cheese and herb loaf, with olive pieces throughout" loading="lazy">
+      <div class="mixin-body">
+        <div class="mixin-head">
+          <h4>Olive, Cheese, and Herbs</h4>
+          <span class="stars" role="img" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span>
+        </div>
+        <p>Cubed pickled <b>olive</b>, grated <b>parmesan</b> cheese, and <b>rosemary</b>.</p>
+        <div class="note">Lost 1 point for not adding enough cheese or rosemary, but the <b>olive taste was fantastic</b>.</div>
+      </div>
+    </article>
+
+    <article class="mixin planned">
+      <div class="crumb-empty">crumb photo coming soon</div>
+      <div class="mixin-body">
+        <div class="mixin-head"><h4>Cinnamon Sugar</h4><span class="todo">TODO</span></div>
+      </div>
+    </article>
+
+    <article class="mixin planned">
+      <div class="crumb-empty">crumb photo coming soon</div>
+      <div class="mixin-body">
+        <div class="mixin-head"><h4>Olive &amp; Sundried Tomato</h4><span class="todo">TODO</span></div>
+      </div>
+    </article>
+
+    <article class="mixin planned">
+      <div class="crumb-empty">crumb photo coming soon</div>
+      <div class="mixin-body">
+        <div class="mixin-head"><h4>Chai</h4><span class="todo">TODO</span></div>
+        <p><b>Black tea</b> instead of water in the loaf.</p>
+        <div class="note">I have my reservations about this being good with the sourness.</div>
+      </div>
+    </article>
+  </div>
 
   <footer>Sourdough Bread · homemade</footer>
 </main>
