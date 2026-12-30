@@ -15,7 +15,7 @@ author_profile: false
   <h2 class="yeargroup__label">Pages</h2>
   <ul>
     {% for p in site.pages %}
-      {% if p.title and p.permalink %}
+      {% if p.title and p.permalink and p.hidden != true %}
         <li><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></li>
       {% endif %}
     {% endfor %}

@@ -1,0 +1,561 @@
+---
+layout: null
+title: "Sourdough Bread"
+permalink: /sourdough/
+hidden: true
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sourdough Bread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF1DE;
+    --ink: #2b2420;
+    --muted: #6b5d52;
+    --rust: #b8380f;
+    --orange: #ef8a1c;
+    --amber: #f6a623;
+    --cream: #fff8ee;
+    --cream-line: #f3cf8e;
+    --teal: #127a6e;
+    --teal-tint: #e3f2ef;
+    --teal-line: #b9dcd5;
+    --note-bg: #fffaf3;
+    --note-line: #eadfc9;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 "Lora", Georgia, serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 48px; }
+  b, strong { color: var(--rust); font-weight: 700; }
+  em.mix { color: var(--teal); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(105deg, #4E2F45 0%, #9A5378 38%, #CB6B86 62%, #FF8A5B 85%, #FCA476 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px 20px 30px;
+    text-align: center;
+  }
+  .hero .kicker { font-style: italic; opacity: .92; margin: 0; }
+  .hero h1 { font-size: clamp(2.3rem, 7vw, 3.4rem); line-height: 1.1; margin: 6px 0 14px; }
+  .hero .tag {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.14);
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .pdf-link {
+    margin: 22px 0 0;
+    text-align: center;
+    font-size: clamp(1.6rem, 4.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .pdf-link a { color: var(--rust); font-weight: 700; }
+  .living {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    font-style: italic;
+    margin: 4px 0 0;
+  }
+
+  /* Stat tiles */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .stat {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    text-align: center;
+    padding: 12px 8px;
+  }
+  .stat .label { color: var(--rust); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .stat .value { font-size: 1.3rem; font-weight: 700; }
+
+  .callout {
+    background: var(--teal-tint);
+    border: 1px solid var(--teal-line);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 12px 18px;
+  }
+  .callout strong { color: var(--teal); }
+
+  /* Day headings */
+  .day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--cream-line);
+    margin: 40px 0 18px;
+    padding-bottom: 6px;
+  }
+  .day h2 { color: var(--rust); font-size: clamp(1.6rem, 4.5vw, 2rem); margin: 0; line-height: 1.2; }
+  .pill {
+    flex-shrink: 0;
+    background: var(--teal-tint);
+    border: 1px solid var(--teal-line);
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 2px 14px;
+    font-style: italic;
+    font-size: .9rem;
+  }
+
+  /* Two-column rows: step on the left, notes on the right */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 8px 28px;
+    margin: 14px 0;
+    align-items: start;
+  }
+  .row > .notes { display: flex; flex-direction: column; gap: 10px; }
+
+  .ingredients {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .ingredients h3 {
+    color: var(--rust);
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: #fff;
+    border: 1px solid var(--cream-line);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: .92rem;
+  }
+
+  .notes-head {
+    font-size: .95rem;
+    white-space: nowrap;
+    font-family: "Kalam", cursive;
+    font-weight: 700;
+    color: var(--teal);
+    border-bottom: 1px dashed var(--teal-line);
+    padding-bottom: 2px;
+  }
+
+  .step { display: flex; gap: 12px; }
+  .num {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .step p { margin: 0; }
+
+  .note {
+    font-family: "Kalam", cursive;
+    font-size: .98rem;
+    line-height: 1.45;
+    color: #4a4037;
+    background: var(--note-bg);
+    border: 1px solid var(--note-line);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 12px;
+    transform: rotate(-.4deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .note b { color: var(--rust); }
+
+  .subhead { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+  .subhead .num { align-self: center; margin-top: 0; width: 28px; height: 28px; font-size: .9rem; }
+  .subhead h3 { color: var(--rust); font-size: 1.3rem; margin: 0; }
+  .subhead em { color: var(--teal); }
+
+  .diagram {
+    background: var(--note-bg);
+    border: 1.5px dashed var(--cream-line);
+    border-radius: 12px;
+    padding: 12px 8px 6px;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+
+  .option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 10px 0 0 36px;
+  }
+  .option .badge {
+    flex-shrink: 0;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .option p { margin: 0; }
+
+  .eat {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .eat .subhead h3 { font-size: 1.25rem; }
+  .eat p { margin: 4px 0 0 38px; }
+
+  /* Other notes */
+  .discard {
+    background: var(--teal-tint);
+    border: 1px solid var(--teal-line);
+    border-radius: 14px;
+    padding: 16px 18px 18px;
+  }
+  .discard h3 { color: var(--teal); font-size: 1.3rem; margin: 0 0 12px; }
+  .discard-grid { display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: start; }
+  .discard-grid p { margin: 0; }
+  .discard-grid p strong { color: var(--teal); }
+  .tally {
+    background: #fff;
+    border: 1px solid var(--teal-line);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .tally h4 { color: var(--teal); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 4px; }
+  .tally table { border-collapse: collapse; width: 100%; }
+  .tally td { padding: 1px 0; }
+  .tally td:first-child { color: var(--teal); font-weight: 700; width: 56px; }
+  .tally tr.total td { border-top: 2px solid var(--teal-line); padding-top: 6px; color: var(--rust); font-weight: 700; }
+
+  .recipes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+  .recipe {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .recipe .subhead h3 { font-size: 1.2rem; }
+  .recipe ul { margin: 8px 0 0; padding-left: 20px; }
+  .recipe li { margin: 3px 0; }
+  .recipe li::marker { color: var(--orange); }
+
+  footer {
+    text-align: center;
+    color: #d09a5c;
+    font-size: .85rem;
+    margin-top: 48px;
+  }
+  footer a { color: inherit; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .row > .notes { margin-left: 36px; }
+    .row > .notes:empty { display: none; }
+    .notes-head { display: none; }
+    .option { margin-left: 0; }
+    .discard-grid, .recipes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="kicker">a homemade loaf, from starter to slice</p>
+    <h1>Sourdough Bread</h1>
+    <span class="tag">A 2-day process · wild yeast · crusty &amp; sour</span>
+  </header>
+
+  <p class="pdf-link">Grab the PDF <a href="/files/Sourdough_Bread_Recipe.pdf">here</a>.</p>
+  <p class="living">a living recipe that changes as I keep baking · last updated Dec 29, 2026</p>
+
+  <section class="stats" aria-label="At a glance">
+    <div class="stat"><div class="label">Timeline</div><div class="value">2 Days</div></div>
+    <div class="stat"><div class="label">How often</div><div class="value">Every 2 wks</div></div>
+    <div class="stat"><div class="label">Bake temp</div><div class="value">450°F</div></div>
+    <div class="stat"><div class="label">Bake time</div><div class="value">30 + 15 min</div></div>
+  </section>
+
+  <div class="callout">
+    <strong>Heads up — this is a 2-day bake, so plan ahead.</strong> Day 1 is feeding the starter &amp; making the dough; it rests in the fridge overnight. Day 2 is shaping, proofing &amp; baking. I make bread about once every two weeks.
+  </div>
+
+  <!-- ============ DAY 1 ============ -->
+  <div class="day"><h2>Day 1 · Starter &amp; Dough</h2></div>
+
+  <div class="row">
+    <div class="ingredients">
+      <h3>Step 1 · Feed the starter (1:1:1)</h3>
+      <div class="chips"><span class="chip"><b>50g</b> starter</span><span class="chip"><b>50g</b> water</span><span class="chip"><b>50g</b> flour</span></div>
+    </div>
+    <div class="notes"><div class="notes-head">my notes — sourdough is forgiving ✎</div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">1</span><p>Mix <b>50g starter</b>, <b>50g water</b>, and <b>50g flour</b> — a simple 1:1:1 ratio.</p></div>
+    <div class="notes"><div class="note">bread flour <u>or</u> all-purpose both work great — I've baked with both! I use <b>King Arthur bread flour</b> from Costco (you get a big bag).</div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">2</span><p>Let it rest <b>3–4 hours</b> with a <b>very loose cover</b> so it can breathe and let gases escape. It should rise and smell a bit gross — that's good.</p></div>
+    <div class="notes"><div class="note">watch your house temp: <b>cold</b> → 4–6 hrs, <b>hot</b> → 2–3 hrs. Too cold? pop it in the oven (turned on max 20 sec) or microwave (heat a cup of water 10 sec first).</div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">3</span><p>Once it has risen, it's alive and ready to use for the dough.</p></div>
+    <div class="notes"><div class="note">you've got a <b>3–5 hr</b> window after it rises — don't push it. If it's been <b>12 hrs</b> since feeding, it's probably dead. Just feed it again — no harm done.</div></div>
+  </div>
+
+  <div class="row">
+    <div class="ingredients">
+      <h3>Step 2 · The dough</h3>
+      <div class="chips"><span class="chip"><b>50g</b> starter</span><span class="chip"><b>350g</b> water</span><span class="chip"><b>450g</b> flour</span><span class="chip"><b>10g</b> salt</span></div>
+    </div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">1</span><p>Mix the <b>starter, water, flour</b> and <b>salt</b> together. The dough will be <b>very shaggy</b> and uneven — not smooth at all. That's exactly right.</p></div>
+    <div class="notes">
+      <div class="note">add the salt <b>even for a sweet loaf</b> — it's doing structure work, not just flavor.</div>
+      <div class="note">these are rough measurements! starter can be 50–100g, and I honestly add 5–10g extra water/flour by accident all the time. it's fine.</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">2</span><p><b>Stretch &amp; folds:</b> every <b>30 min</b>, take a corner of the dough, stretch it up (without tearing it!) and fold it over the rest. Do this <b>4 times.</b></p></div>
+    <div class="notes">
+      <div class="note"><b>be gentle at first.</b> folds build strength — think of it like a muscle: each stretch breaks it down a little so it grows back stronger.</div>
+      <div class="note">confession: I've been lazy lots of times — done 2–3 folds an hour apart, even skipped them once! texture changes a bit, but the taste &amp; bread-iness are still there. do it properly while learning, then relax once you're comfy.</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">3</span><p>After the 4 folds, let it rest in the <b>fridge overnight</b>.</p></div>
+    <div class="notes"><div class="note">the fridge is for <b>flavor</b>, not rise — it doesn't proof the dough or make gas. it just lets the sour develop overnight.</div></div>
+  </div>
+
+  <!-- ============ DAY 2 ============ -->
+  <div class="day"><h2>Day 2 · Shape, Proof &amp; Bake</h2></div>
+
+  <div class="row">
+    <div>
+      <div class="subhead"><span class="num">3</span><h3>Shaping &amp; mix-ins</h3><em>— the best part</em></div>
+      <div class="diagram" style="margin-top:12px">
+        <svg viewBox="0 0 500 120" role="img" aria-label="Shaping steps: spread and scatter, fold left in, fold right over, roll it up, round and tuck">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0a64a"/></marker>
+            <marker id="ht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#127a6e"/></marker>
+          </defs>
+          <g stroke="#e0a64a" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+            <line x1="84" y1="50" x2="104" y2="50"/><line x1="180" y1="50" x2="200" y2="50"/>
+            <line x1="276" y1="50" x2="296" y2="50"/><line x1="374" y1="50" x2="400" y2="50"/>
+          </g>
+          <!-- 1 spread + scatter -->
+          <g stroke="#b06a2a" stroke-width="1"><line x1="28" y1="16" x2="30" y2="24"/><line x1="44" y1="16" x2="44" y2="24"/><line x1="60" y1="16" x2="58" y2="24"/></g>
+          <rect x="14" y="30" width="68" height="42" rx="8" fill="#f1dcb8" stroke="#dcb27a"/>
+          <g fill="#b8380f"><circle cx="26" cy="58" r="2.6"/><circle cx="36" cy="50" r="2"/><circle cx="48" cy="54" r="2.6"/><circle cx="62" cy="44" r="2"/><circle cx="24" cy="64" r="2"/></g>
+          <!-- 2 fold left in -->
+          <rect x="108" y="30" width="68" height="42" rx="6" fill="#f1dcb8" stroke="#dcb27a"/>
+          <rect x="108" y="30" width="24" height="42" rx="6" fill="#e6c48f" stroke="#dcb27a"/>
+          <line x1="132" y1="28" x2="132" y2="74" stroke="#b06a2a" stroke-dasharray="2 2"/>
+          <g fill="#b8380f"><circle cx="150" cy="44" r="2.4"/><circle cx="162" cy="58" r="2"/><circle cx="140" cy="62" r="2"/></g>
+          <path d="M114,24 Q126,14 140,22" stroke="#127a6e" stroke-width="1.5" fill="none" marker-end="url(#ht)"/>
+          <!-- 3 fold right over -->
+          <rect x="206" y="30" width="56" height="42" rx="6" fill="#e6c48f" stroke="#dcb27a"/>
+          <rect x="226" y="30" width="44" height="42" rx="6" fill="#f1dcb8" stroke="#dcb27a"/>
+          <line x1="232" y1="28" x2="232" y2="74" stroke="#b06a2a" stroke-dasharray="2 2"/>
+          <circle cx="214" cy="56" r="2" fill="#b8380f"/>
+          <path d="M266,22 Q252,12 236,20" stroke="#127a6e" stroke-width="1.5" fill="none" marker-end="url(#ht)"/>
+          <!-- 4 roll it up -->
+          <rect x="300" y="34" width="70" height="34" rx="17" fill="#f1dcb8" stroke="#dcb27a"/>
+          <ellipse cx="308" cy="51" rx="10" ry="17" fill="#e6c48f" stroke="#dcb27a"/>
+          <path d="M310,26 Q336,12 362,26" stroke="#e0a64a" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+          <!-- 5 round + tuck -->
+          <circle cx="440" cy="50" r="27" fill="#f1dcb8" stroke="#dcb27a"/>
+          <path d="M430,52 Q440,44 450,52" stroke="#b06a2a" fill="none"/>
+          <path d="M420,74 Q440,86 460,74" stroke="#127a6e" stroke-width="1.5" fill="none" marker-end="url(#ht)"/>
+          <text x="472" y="22" fill="#ef8a1c" font-size="12">✶</text>
+          <!-- labels -->
+          <g font-family="Kalam, cursive" font-size="10" fill="#6b5d52" text-anchor="middle">
+            <text x="48" y="106">spread + scatter</text><text x="142" y="106">fold left in</text>
+            <text x="238" y="106">fold right over</text><text x="335" y="106">roll it up</text><text x="440" y="106">round + tuck</text>
+          </g>
+          <g fill="#ef8a1c"><circle cx="48" cy="92" r="6"/><circle cx="142" cy="92" r="6"/><circle cx="238" cy="92" r="6"/><circle cx="335" cy="92" r="6"/><circle cx="440" cy="92" r="6"/></g>
+          <g fill="#fff" font-family="Lora, serif" font-size="8" font-weight="700" text-anchor="middle">
+            <text x="48" y="95">1</text><text x="142" y="95">2</text><text x="238" y="95">3</text><text x="335" y="95">4</text><text x="440" y="95">5</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">1</span><p>Take the dough out of the fridge; let it warm up <b>1–2 hours</b> if you'd rather not work with it cold.</p></div>
+    <div class="notes"><div class="notes-head">my notes — sourdough is forgiving ✎</div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">2</span><p>Sprinkle flour on a flat surface and set the dough down. Gently spread it into a <b>rectangle</b> (long side across). <em class="mix">Add any mix-ins now.</em></p></div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">3</span><p>Fold the <b>left third</b> into the center. <em class="mix">(more mix-ins on the exposed flap)</em></p></div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">4</span><p>Fold the <b>right third</b> over the whole loaf. <em class="mix">(yep, more mix-ins)</em></p></div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">5</span><p><b>Roll</b> the whole thing up, height-wise, then round it into a <b>ball</b> and pinch the bottom closed.</p></div>
+    <div class="notes"><div class="note">the rolling-into-a-ball part is <b>optional</b> — skip it if you don't feel like it.</div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">6</span><p>Shaping pushed the gas out, so let it <b>proof 5–7 hours</b> out of the fridge.</p></div>
+    <div class="notes"><div class="note">you can also shape &amp; add mix-ins <b>before</b> the fridge instead. either way, still give it the <b>5–7 hr</b> proof out of the fridge afterward — the fridge doesn't proof it.</div></div>
+  </div>
+
+  <div class="row">
+    <div class="ingredients">
+      <h3>Step 4 · Baking</h3>
+      <div class="chips"><span class="chip"><b>450°F</b> oven</span><span class="chip"><b>30 min</b> covered</span><span class="chip"><b>15 min</b> uncovered</span></div>
+    </div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">1</span><p>When the dough is a bit <b>jiggly</b>, it's ready. Preheat the oven to <b>450°F</b> (yes, very hot).</p></div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">2</span><p>Grease a baking dish or line it with parchment. <b>Plop</b> the dough in carefully — don't push, poke, or squeeze, or the gas escapes.</p></div>
+    <div class="notes"></div>
+  </div>
+
+  <div class="row">
+    <div>
+      <div class="step"><span class="num">3</span><p>Bake in a <b>covered, humid</b> environment — pick one of the two setups below:</p></div>
+      <div class="option"><span class="badge">Option 1</span><p><b>Parchment-lined dish.</b> Tuck a handful of <b>ice cubes (5–7)</b> between the parchment and the dish, then cover with another baking dish.</p></div>
+      <div class="option"><span class="badge">Option 2</span><p><b>Greased dish.</b> Put a <b>flat tray of water</b> on the bottom oven rack, and use a slightly larger cover so steam fits around the loaf.</p></div>
+    </div>
+    <div class="notes"><div class="note">comes out <b>raw?</b> your oven may not really hit 450 — mine doesn't in my apartment. I just bake <b>1 hour, uncovered, with a tray of water.</b></div></div>
+  </div>
+
+  <div class="row">
+    <div class="step"><span class="num">4</span><p>Then bake <b>30 min covered + 15 min uncovered.</b></p></div>
+    <div class="notes"><div class="note">already baked &amp; raw inside? you can try another <b>15–30 min</b>, but you might have to toss it. sorry :(</div></div>
+  </div>
+
+  <div class="row">
+    <div class="eat">
+      <div class="subhead"><span class="num">5</span><h3>Eating — the most important step lol</h3></div>
+      <p>Try to slice within <b>2 hours</b> of taking it out of the oven; after that the crust gets much harder to cut.</p>
+    </div>
+    <div class="notes"></div>
+  </div>
+
+  <!-- ============ OTHER NOTES ============ -->
+  <div class="day"><h2>Other Notes</h2><span class="pill">bonus</span></div>
+
+  <section class="discard">
+    <h3>Sourdough discard — don't toss it!</h3>
+    <div class="discard-grid">
+      <div class="tally">
+        <h4>Every bake cycle</h4>
+        <table>
+          <tr><td>150g</td><td>starter made</td></tr>
+          <tr><td>−50g</td><td>for bread</td></tr>
+          <tr><td>−50g</td><td>for the next starter</td></tr>
+          <tr class="total"><td>50g</td><td>left over</td></tr>
+        </table>
+      </div>
+      <p>Throw it away, or stash it in the fridge and <strong>keep accumulating</strong> the leftovers until you've got a full jar. Then make something yummy — here are two I've tried.</p>
+    </div>
+  </section>
+
+  <div class="recipes">
+    <div class="recipe">
+      <div class="subhead"><span class="num">1</span><h3>Discard cheez-its</h3></div>
+      <ul>
+        <li>Mix the discard, a <b>healthy amount of cheese</b>, and any seasonings — salt, pepper, dried herbs, paprika, onion/garlic powder, lemon pepper, whatever.</li>
+        <li>Spread it <b>very thinly</b> on a flat tray.</li>
+        <li>Bake at <b>350°F for 20 min</b>.</li>
+        <li>Take it out and <b>score it</b> — it should be soft enough to cut the tray into small squares.</li>
+        <li>Bake again <b>15–30 min</b>, keeping an eye on it.</li>
+        <li>Let cool, break along the scores, and store in a ziplock for up to <b>1 week</b>.</li>
+      </ul>
+    </div>
+    <div class="recipe">
+      <div class="subhead"><span class="num">2</span><h3>Thinnest-crust pizza</h3></div>
+      <ul>
+        <li>Treat the discard like <b>dosa batter</b> — spread it out onto a hot tava.</li>
+        <li>Cook it exactly like a <b>dosa</b>.</li>
+        <li>Add your pizza toppings and <b>air-fry 15 min</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!--
+    Room to grow: add new sections here as the recipe evolves, e.g.
+    <div class="day"><h2>Experiments</h2><span class="pill">in progress</span></div>
+    <div class="day"><h2>Flavor Ideas</h2><span class="pill">to try</span></div>
+    Remember to bump the "last updated" date near the top.
+  -->
+
+  <footer>Sourdough Bread · homemade</footer>
+</main>
+</body>
+</html>
