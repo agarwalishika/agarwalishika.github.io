@@ -33,7 +33,8 @@ sitemap: false
     color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 16px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -207,6 +208,12 @@ sitemap: false
   .subhead h3 { color: var(--rust); font-size: 1.3rem; margin: 0; }
   .subhead em { color: var(--teal); }
 
+  .ingredients .diagram { background: #fff; margin-top: 4px; }
+  .ingredients h3 .best { color: var(--teal); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .95rem; }
+  .proof { background: var(--cream); border: 1px solid var(--cream-line); border-radius: 12px; padding: 12px 14px; }
+  .proof h3 { color: var(--rust); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 4px; }
+  .proof p { margin: 0; }
+  .note a { color: var(--teal); }
   .diagram {
     background: var(--note-bg);
     border: 1.5px dashed var(--cream-line);
@@ -299,16 +306,40 @@ sitemap: false
     text-transform: uppercase;
   }
   .experiment {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .experiment.planned { border-style: dashed; }
+  .experiment summary {
     display: flex;
     gap: 12px;
     align-items: baseline;
-    background: var(--cream);
-    border: 1px dashed var(--cream-line);
-    border-radius: 12px;
     padding: 12px 16px;
-    margin-bottom: 10px;
+    cursor: pointer;
+    list-style: none;
   }
-  .experiment p { margin: 0; }
+  .experiment summary::-webkit-details-marker { display: none; }
+  .experiment summary::after {
+    content: "▾";
+    margin-left: auto;
+    color: var(--orange);
+    font-size: 1.3rem;
+    line-height: 1;
+    align-self: center;
+    transition: transform .2s;
+  }
+  .experiment[open] summary::after { transform: rotate(180deg); }
+  .experiment summary .label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
+  .experiment summary .q { font-weight: 700; color: var(--rust); }
+  .experiment-body { padding: 0 16px 16px; }
+  .experiment-body p { margin: 10px 0 0; }
+  .experiment-body .callout { margin-top: 2px; }
+  .tries { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .try { background: #fff; border: 1px solid var(--cream-line); border-radius: 10px; padding: 10px 14px; }
+  .try h5 { color: var(--rust); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+  .try p { margin: 4px 0 0; }
 
   .mixins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .mixin {
@@ -333,8 +364,36 @@ sitemap: false
   .mixin h4 { color: var(--rust); font-size: 1.2rem; margin: 0; }
   .stars { flex-shrink: 0; color: var(--orange); letter-spacing: 2px; font-size: 1.05rem; }
   .stars .off { color: #e3c6a3; }
+  .stars .half { background: linear-gradient(90deg, var(--orange) 50%, #e3c6a3 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .mixin-body p { margin: 6px 0 0; }
   .mixin-body .note { margin-top: 10px; }
+
+  /* Table of contents */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .toc .toc-label { color: var(--muted); font-style: italic; margin-right: 4px; }
+  .toc a {
+    background: var(--cream);
+    border: 1px solid var(--cream-line);
+    border-radius: 999px;
+    padding: 4px 14px;
+    color: var(--rust);
+    font-weight: 700;
+    font-size: .92rem;
+    text-decoration: none;
+  }
+  .toc a:hover { background: #fff; border-color: var(--orange); }
+
+  /* Troubleshooting */
+  .fix-steps { margin: 0; padding-left: 22px; }
+  .fix-steps li { margin: 4px 0; }
+  .fix-steps li::marker { color: var(--orange); font-weight: 700; }
 
   footer {
     text-align: center;
@@ -344,7 +403,7 @@ sitemap: false
   }
   footer a { color: inherit; }
 
-  @media (max-width: 760px) {
+  @media screen and (max-width: 760px) {
     body { font-size: 16px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .row { grid-template-columns: minmax(0, 1fr); }
@@ -352,7 +411,31 @@ sitemap: false
     .row > .notes:empty { display: none; }
     .notes-head { display: none; }
     .option { margin-left: 0; }
-    .discard-grid, .recipes, .mixins { grid-template-columns: 1fr; }
+    .discard-grid, .recipes, .mixins, .tries { grid-template-columns: 1fr; }
+    .experiment summary { flex-wrap: wrap; row-gap: 2px; }
+  }
+
+  /* PDF version (files/Sourdough_Bread_Recipe.pdf). Only the recipe prints; .web-only is hidden.
+     To regenerate: open the live page in Edge/Chrome > Print > Save as PDF (turn on "Background graphics",
+     turn off "Headers and footers"), or from a terminal:
+     msedge --headless --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=Sourdough_Bread_Recipe.pdf https://agarwalishika.github.io/sourdough/ */
+  @page { size: A4; margin: 12mm 12mm 14mm; }
+  @media print {
+    html { scroll-behavior: auto; }
+    body { font-size: 12.5px; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { max-width: none; padding: 0; }
+    .web-only { display: none !important; }
+    .hero { padding: 18px 16px 20px; }
+    .hero h1 { font-size: 2.6rem; }
+    .stats { margin: 14px 0; }
+    .row { grid-template-columns: minmax(0, 1fr) 235px; gap: 6px 20px; margin: 10px 0; }
+    .note { font-size: .92rem; transform: none; }
+    .day { margin: 24px 0 12px; }
+    .day h2 { font-size: 1.6rem; }
+    .row, .stat, .callout, .option, .eat, .discard, .recipe, .diagram { break-inside: avoid; }
+    .day { break-after: avoid; }
+    .row:has(.ingredients) { break-after: avoid; }
+    footer { margin-top: 20px; }
   }
 </style>
 </head>
@@ -365,8 +448,16 @@ sitemap: false
     <span class="tag">A 2-day process · wild yeast · crusty &amp; sour</span>
   </header>
 
-  <p class="pdf-link">Grab the PDF <a href="/files/Sourdough_Bread_Recipe.pdf">here</a>.</p>
-  <p class="living">a living recipe that changes as I keep baking · last updated Dec 29, 2026</p>
+  <p class="pdf-link web-only">Grab the PDF <a href="/files/Sourdough_Bread_Recipe.pdf">here</a>.</p>
+  <p class="living web-only">a living recipe that changes as I keep baking · last updated Dec 29, 2026</p>
+
+  <nav class="toc web-only" aria-label="Contents">
+    <span class="toc-label">jump to</span>
+    <a href="#recipe">Recipe</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#mix-ins">Mix-ins</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </nav>
 
   <section class="stats" aria-label="At a glance">
     <div class="stat"><div class="label">Timeline</div><div class="value">2 Days</div></div>
@@ -376,11 +467,11 @@ sitemap: false
   </section>
 
   <div class="callout">
-    <strong>Heads up — this is a 2-day bake, so plan ahead.</strong> Day 1 is feeding the starter &amp; making the dough; it rests in the fridge overnight. Day 2 is shaping, proofing &amp; baking. I make bread about once every two weeks.
+    <strong>Heads up — this is a 2-day bake, so plan ahead.</strong> Day 1 is feeding the starter, making the dough &amp; shaping it; it rests in the fridge overnight. Day 2 is proofing &amp; baking. I make bread about once every two weeks.
   </div>
 
   <!-- ============ DAY 1 ============ -->
-  <div class="day"><h2>Day 1 · Starter &amp; Dough</h2></div>
+  <div class="day" id="recipe"><h2>Day 1 · Starter, Dough &amp; Shaping</h2></div>
 
   <div class="row">
     <div class="ingredients">
@@ -430,17 +521,9 @@ sitemap: false
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">3</span><p>After the 4 folds, let it rest in the <b>fridge overnight</b>.</p></div>
-    <div class="notes"><div class="note">the fridge is for <b>flavor</b>, not rise — it doesn't proof the dough or make gas. it just lets the sour develop overnight.</div></div>
-  </div>
-
-  <!-- ============ DAY 2 ============ -->
-  <div class="day"><h2>Day 2 · Shape, Proof &amp; Bake</h2></div>
-
-  <div class="row">
-    <div>
-      <div class="subhead"><span class="num">3</span><h3>Shaping &amp; mix-ins</h3><em>— the best part</em></div>
-      <div class="diagram" style="margin-top:12px">
+    <div class="ingredients">
+      <h3>Step 3 · Shaping &amp; mix-ins <span class="best">— the best part</span></h3>
+      <div class="diagram">
         <svg viewBox="0 0 500 120" role="img" aria-label="Shaping steps: spread and scatter, fold left in, fold right over, roll it up, round and tuck">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0a64a"/></marker>
@@ -491,33 +574,42 @@ sitemap: false
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">1</span><p>Take the dough out of the fridge; let it warm up <b>1–2 hours</b> if you'd rather not work with it cold.</p></div>
-    <div class="notes"><div class="notes-head">my notes — sourdough is forgiving ✎</div></div>
-  </div>
-
-  <div class="row">
-    <div class="step"><span class="num">2</span><p>Sprinkle flour on a flat surface and set the dough down. Gently spread it into a <b>rectangle</b> (long side across). <em class="mix">Add any mix-ins now.</em></p></div>
+    <div class="step"><span class="num">1</span><p>Sprinkle flour on a flat surface and set the dough down. Gently spread it into a <b>rectangle</b> (long side across). <em class="mix">Add any mix-ins now.</em></p></div>
     <div class="notes"></div>
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">3</span><p>Fold the <b>left third</b> into the center. <em class="mix">(more mix-ins on the exposed flap)</em></p></div>
+    <div class="step"><span class="num">2</span><p>Fold the <b>left third</b> into the center. <em class="mix">(more mix-ins on the exposed flap)</em></p></div>
     <div class="notes"></div>
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">4</span><p>Fold the <b>right third</b> over the whole loaf. <em class="mix">(yep, more mix-ins)</em></p></div>
+    <div class="step"><span class="num">3</span><p>Fold the <b>right third</b> over the whole loaf. <em class="mix">(yep, more mix-ins)</em></p></div>
     <div class="notes"></div>
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">5</span><p><b>Roll</b> the whole thing up, height-wise, then round it into a <b>ball</b> and pinch the bottom closed.</p></div>
+    <div class="step"><span class="num">4</span><p><b>Roll</b> the whole thing up, height-wise, then round it into a <b>ball</b> and pinch the bottom closed.</p></div>
     <div class="notes"><div class="note">the rolling-into-a-ball part is <b>optional</b> — skip it if you don't feel like it.</div></div>
   </div>
 
   <div class="row">
-    <div class="step"><span class="num">6</span><p>Shaping pushed the gas out, so let it <b>proof 5–7 hours</b> out of the fridge.</p></div>
-    <div class="notes"><div class="note">you can also shape &amp; add mix-ins <b>before</b> the fridge instead. either way, still give it the <b>5–7 hr</b> proof out of the fridge afterward — the fridge doesn't proof it.</div></div>
+    <div class="step"><span class="num">5</span><p>Let it rest in the <b>fridge overnight</b>.</p></div>
+    <div class="notes"><div class="note">the fridge is for <b>flavor</b>, not rise — it doesn't proof the dough or make gas. it just lets the sour develop overnight.</div></div>
+  </div>
+
+  <!-- ============ DAY 2 ============ -->
+  <div class="day"><h2>Day 2 · Proof &amp; Bake</h2></div>
+
+  <div class="row">
+    <div class="proof">
+      <h3>Proof</h3>
+      <p>Take the dough out of the fridge. Shaping pushed the gas out, so let it <b>proof 5–7 hours</b> out of the fridge.</p>
+    </div>
+    <div class="notes">
+      <div class="notes-head">my notes — sourdough is forgiving ✎</div>
+      <div class="note">you can also shape and add mix-ins <b>after</b> the fridge instead, but it might change the texture. see the notes in <a href="https://agarwalishika.github.io/sourdough/#experiment-1">Experiment 1</a>.</div>
+    </div>
   </div>
 
   <div class="row">
@@ -560,6 +652,8 @@ sitemap: false
     <div class="notes"></div>
   </div>
 
+  <!-- Everything in this wrapper is on the website only, not in the PDF. -->
+  <div class="web-only">
   <!-- ============ OTHER NOTES ============ -->
   <div class="day"><h2>Other Notes</h2><span class="pill">bonus</span></div>
 
@@ -603,16 +697,37 @@ sitemap: false
 
   <!-- Remember to bump the "last updated" date near the top when you change things. -->
 
-  <h3 class="section-title">Experiments</h3>
-  <div class="experiment">
-    <span class="todo">TODO</span>
-    <p><b>Stretch &amp; folds:</b> test out how S&amp;Fs affect the baked bread.</p>
-  </div>
+  <h3 class="section-title" id="experiments">Experiments</h3>
+  <!-- Each experiment is a <details> dropdown. Add "open" to one to have it expanded by default. -->
+  <details class="experiment" id="experiment-1">
+    <summary><span class="label">Experiment 1</span><span class="q">When do I shape my dough? Before or after the fridge?</span></summary>
+    <div class="experiment-body">
+      <div class="callout"><strong>TL;DR</strong> Shape (and add in your mix-ins) it <b>before</b> it goes in the fridge for a more <b>spongey</b> dough. The opposite will create a slightly more dense (but not gummy) bread.</div>
+      <p>I tried it both ways in the same environment.</p>
+      <div class="tries">
+        <div class="try">
+          <h5>Try 1 · shape before the fridge</h5>
+          <p>After 4 S&amp;Fs, I shaped and added my mix-ins, put it in the fridge overnight. The next day, I kept it outside for around <b>5–6 hours</b>. It rose a lot and became very jiggly! It baked beautifully and was <b>very spongey</b>.</p>
+        </div>
+        <div class="try">
+          <h5>Try 2 · shape after the fridge</h5>
+          <p>After 4 S&amp;Fs, I put the dough in the fridge overnight without shaping or adding mix-ins. The next day, I shaped it and added my mix-ins, then let it rise for <b>5–6 hours</b>. It didn't rise as much, and was a bit <b>denser</b> and not as spongey.</p>
+        </div>
+      </div>
+    </div>
+  </details>
 
-  <h3 class="section-title">Mix-ins</h3>
+  <details class="experiment planned">
+    <summary><span class="label">Experiment 2</span><span class="q">How do stretch &amp; folds affect the baked bread?</span><span class="todo">TODO</span></summary>
+    <div class="experiment-body">
+      <p>Test out how S&amp;Fs affect the baked bread.</p>
+    </div>
+  </details>
+
+  <h3 class="section-title" id="mix-ins">Mix-ins</h3>
   <!--
     To add a mix-in, copy one <article class="mixin"> card.
-    Stars: ★ for each point, then <span class="off">★</span> for the rest, out of 5.
+    Stars: ★ for each point, then <span class="off">★</span> for the rest, out of 5. A half point is <span class="half">★</span>.
     Not tried yet? use class="mixin planned", the TODO badge and the crumb-empty placeholder.
   -->
   <div class="mixins">
@@ -628,17 +743,25 @@ sitemap: false
       </div>
     </article>
 
-    <article class="mixin planned">
-      <div class="crumb-empty">crumb photo coming soon</div>
+    <article class="mixin">
+      <img class="crumb" src="/images/bread/cinnamon_sugar_web.jpg" alt="Crumb of the cinnamon sugar loaf, with cinnamon swirls through it" loading="lazy">
       <div class="mixin-body">
-        <div class="mixin-head"><h4>Cinnamon Sugar</h4><span class="todo">TODO</span></div>
+        <div class="mixin-head">
+          <h4>Cinnamon Sugar</h4>
+          <span class="stars" role="img" aria-label="4.5 out of 5 stars">★★★★<span class="half">★</span></span>
+        </div>
+        <div class="note">Lost 0.5 points because I should have added <b>raisins</b>.</div>
       </div>
     </article>
 
-    <article class="mixin planned">
-      <div class="crumb-empty">crumb photo coming soon</div>
+    <article class="mixin">
+      <img class="crumb" src="/images/bread/olive_sundriedtom_web.jpg" alt="Crumb of the olive and sundried tomato loaf" loading="lazy">
       <div class="mixin-body">
-        <div class="mixin-head"><h4>Olive &amp; Sundried Tomato</h4><span class="todo">TODO</span></div>
+        <div class="mixin-head">
+          <h4>Olive &amp; Sundried Tomato</h4>
+          <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        </div>
+        <div class="note"><b>Amazing flavor.</b> The sundried tomatoes were amazing.</div>
       </div>
     </article>
 
@@ -652,7 +775,34 @@ sitemap: false
     </article>
   </div>
 
+  <!-- ============ TROUBLESHOOTING ============ -->
+  <div class="day" id="troubleshooting"><h2>Troubleshooting</h2></div>
+
+  <details class="experiment">
+    <summary><span class="label">Problem 1</span><span class="q">My dough hasn't proofed at all, even though it's been more than 5–7 hours.</span></summary>
+    <div class="experiment-body">
+      <ol class="fix-steps">
+        <li>Maybe your house is cold. Don't worry!</li>
+        <li>Put it in a <b>warm-ish oven</b> (run it at 400 for 20 seconds).</li>
+        <li>Hopefully now it should proof within <b>4 hours</b>.</li>
+        <li>Put it in the <b>fridge overnight</b> to stop the proofing and preserve it.</li>
+        <li>Bake it <b>straight out of the fridge</b>.</li>
+      </ol>
+      <div class="note" style="margin-top:12px">The bread might be a bit dense because now it is overproofed, but it's <b>definitely edible still!</b></div>
+    </div>
+  </details>
+  </div>
+
   <footer>Sourdough Bread · homemade</footer>
 </main>
+<script>
+  // Open a dropdown when a link points at it (e.g. #experiment-1)
+  function openTarget() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+</script>
 </body>
 </html>
